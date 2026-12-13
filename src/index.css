@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-club-bg: #0B0B0D;
+  --color-club-card: #141417;
+  --color-club-border: #232329;
+  --color-club-red: #FE0501;
+  --color-club-red-dark: #B80300;
+  --color-club-white: #FFFFFF;
+  --color-club-muted: #A1A1AA;
+
+  --font-display: "Oswald", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-club-bg font-sans text-club-muted antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display uppercase tracking-wide text-club-white;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    @apply bg-club-red text-club-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

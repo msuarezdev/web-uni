@@ -1,0 +1,304 @@
+/**
+ * ============================================================================
+ *  DATOS EDITABLES DEL CLUB
+ * ============================================================================
+ *  Todos los textos, nombres, horarios, URLs e imágenes del sitio están acá.
+ *  El contenido actual es DE EJEMPLO: reemplazalo por la información real
+ *  del club. No hace falta tocar ningún componente para actualizar el sitio.
+ *
+ *  Imágenes: van en /public/images y se referencian como "/images/archivo.ext".
+ * ============================================================================
+ */
+import type { ClubData } from '../types/club'
+import { buildWhatsappLink } from '../lib/whatsapp'
+
+// ----------------------------------------------------------------------------
+//  Datos base (se reutilizan en varias secciones)
+// ----------------------------------------------------------------------------
+const WHATSAPP_NUMERO = '5492964000000' // TODO: número real (54 9 + característica + número)
+const WHATSAPP_VISIBLE = '+54 9 2964 00-0000'
+const EMAIL = 'info@universitariorg.com.ar'
+const INSTAGRAM_USUARIO = 'universitariorugbyrg'
+const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`
+const TIENDA_URL = 'https://universitariorg.mitiendanube.com' // TODO: URL real de Tienda Nube
+const DIRECCION = 'Av. San Martín 1500, Río Grande'
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('Av. San Martín 1500, Río Grande, Tierra del Fuego, Argentina')
+
+const MENSAJE_SOCIO = '¡Hola! Quiero asociarme al Club Universitario de Rugby. ¿Me pasan información?'
+const MENSAJE_SPONSOR =
+  '¡Hola! Me interesa ser sponsor del Club Universitario de Rugby. ¿Me pasan información sobre las propuestas?'
+
+const wa = (mensaje?: string) => buildWhatsappLink(WHATSAPP_NUMERO, mensaje)
+
+// ----------------------------------------------------------------------------
+//  Datos del sitio
+// ----------------------------------------------------------------------------
+export const clubData: ClubData = {
+  club: {
+    nombre: 'Club Universitario de Rugby',
+    nombreCorto: 'Universitario RG',
+    fundacion: 1996,
+    ciudad: 'Río Grande',
+    provincia: 'Tierra del Fuego',
+    lema: 'Rugby, valores y comunidad en el fin del mundo',
+    escudo: '/images/escudo.svg',
+  },
+
+  navLinks: [
+    { label: 'Inicio', href: '#inicio' },
+    { label: 'Institucional', href: '#institucional' },
+    { label: 'Autoridades', href: '#autoridades' },
+    { label: 'Categorías', href: '#categorias' },
+    { label: 'Indumentaria', href: '#indumentaria' },
+    { label: 'Sponsors', href: '#sponsors' },
+    { label: 'Contacto', href: '#contacto' },
+  ],
+
+  redes: {
+    instagramUrl: INSTAGRAM_URL,
+    instagramUsuario: `@${INSTAGRAM_USUARIO}`,
+  },
+
+  hero: {
+    badge: 'Rugby · Río Grande · Tierra del Fuego',
+    titulo: 'Club',
+    tituloDestacado: 'Universitario',
+    bajada:
+      'Formamos jugadores y personas desde el sur del mundo. Pasión, respeto y compañerismo dentro y fuera de la cancha.',
+    imagen: '/images/hero.svg',
+    ctaSocio: { label: 'Quiero ser socio', href: wa(MENSAJE_SOCIO), external: true },
+    ctaTienda: { label: 'Tienda oficial', href: TIENDA_URL, external: true },
+  },
+
+  historia: {
+    eyebrow: 'Reseña histórica',
+    titulo: 'Nuestra historia',
+    parrafos: [
+      'El Club Universitario de Rugby nació en 1996, cuando un grupo de estudiantes y profesionales llegados a Río Grande desde distintos puntos del país decidió juntarse a entrenar en un terreno prestado, con una sola pelota y muchas ganas de jugar.',
+      'Con el viento fueguino como rival permanente y el frío como compañero de cada entrenamiento, el club fue creciendo a fuerza de trabajo voluntario. Las primeras camisetas se compraron con rifas y los viajes a los torneos se hacían en autos compartidos por la Ruta 3.',
+      'Con los años llegaron las divisiones infantiles y juveniles, el plantel femenino y la participación en los torneos regionales de la Unión de Rugby de Tierra del Fuego, siempre con la misma idea: que el rugby sea una escuela de vida.',
+      'Hoy somos una gran familia de jugadores, entrenadores, padres y socios que sostienen los valores que nos dieron origen: respeto, solidaridad, disciplina y pasión por la ovalada.',
+    ],
+    hitos: [
+      { anio: '1996', texto: 'Fundación del club y primeros entrenamientos.' },
+      { anio: '2004', texto: 'Creación de la escuelita de rugby infantil.' },
+      { anio: '2015', texto: 'Inauguración del predio propio.' },
+      { anio: '2021', texto: 'Debut del plantel femenino de rugby.' },
+    ],
+    fotos: [
+      {
+        src: '/images/historia-1.svg',
+        alt: 'Primer plantel del Club Universitario de Rugby',
+        epigrafe: 'Primer plantel del club, temporada 1997.',
+      },
+      {
+        src: '/images/historia-2.svg',
+        alt: 'Inauguración del predio del club en Río Grande',
+        epigrafe: 'Inauguración del predio propio en Río Grande, 2015.',
+      },
+    ],
+  },
+
+  autoridades: {
+    eyebrow: 'Comisión directiva',
+    titulo: 'Autoridades',
+    bajada: 'Las personas que conducen el día a día del club de manera voluntaria.',
+    periodo: 'Período 2025 – 2027',
+    miembros: [
+      { cargo: 'Presidente', nombre: 'Martín Gutiérrez', icono: 'crown' },
+      { cargo: 'Vicepresidente', nombre: 'Laura Fernández', icono: 'user-check' },
+      { cargo: 'Secretario', nombre: 'Diego Paredes', icono: 'file-text' },
+      { cargo: 'Prosecretaria', nombre: 'Carolina Ríos', icono: 'file-pen' },
+      { cargo: 'Tesorero', nombre: 'Javier Medina', icono: 'wallet' },
+      { cargo: 'Protesorera', nombre: 'Natalia Sosa', icono: 'calculator' },
+      { cargo: 'Vocal titular', nombre: 'Federico Acosta', icono: 'users' },
+      { cargo: 'Vocal suplente', nombre: 'Sofía Ledesma', icono: 'user-cog' },
+    ],
+  },
+
+  categorias: {
+    eyebrow: 'Divisiones',
+    titulo: 'Categorías',
+    bajada: 'Hay un lugar para vos en cada etapa. Acercate a un entrenamiento y sumate.',
+    items: [
+      {
+        nombre: 'Infantiles',
+        rangoEdad: 'M6 a M14',
+        descripcion:
+          'Escuelita de rugby con foco en el juego, la diversión y el aprendizaje de los valores del deporte.',
+        entrenadores: ['Pablo Herrera', 'Valeria Quiroga'],
+        horarios: [
+          { dias: 'Sábados', hora: '10:00 a 12:00 hs', lugar: 'Predio del club' },
+          { dias: 'Miércoles', hora: '18:00 a 19:30 hs', lugar: 'Gimnasio municipal' },
+        ],
+        icono: 'baby',
+      },
+      {
+        nombre: 'Juveniles',
+        rangoEdad: 'M15 a M19',
+        descripcion:
+          'Desarrollo técnico, táctico y físico. Competencia en los torneos juveniles de la región.',
+        entrenadores: ['Gonzalo Vera', 'Matías Romero'],
+        horarios: [
+          { dias: 'Martes y jueves', hora: '18:30 a 20:30 hs', lugar: 'Predio del club' },
+          { dias: 'Sábados', hora: '14:00 hs', lugar: 'Partidos / predio del club' },
+        ],
+        icono: 'flame',
+      },
+      {
+        nombre: 'Plantel Superior',
+        rangoEdad: 'Mayores de 19',
+        descripcion:
+          'Primera e Intermedia. Representan al club en el torneo de la Unión de Rugby de Tierra del Fuego.',
+        entrenadores: ['Hernán Castro', 'Lucas Domínguez'],
+        horarios: [
+          { dias: 'Lunes, miércoles y viernes', hora: '20:00 a 22:00 hs', lugar: 'Predio del club' },
+          { dias: 'Sábados', hora: '16:00 hs', lugar: 'Partidos' },
+        ],
+        icono: 'trophy',
+      },
+      {
+        nombre: 'Femenino',
+        rangoEdad: 'Desde 15 años',
+        descripcion:
+          'Rugby femenino en modalidad seven. Un espacio para aprender, competir y crecer en equipo.',
+        entrenadores: ['Agustina Morales', 'Rocío Benítez'],
+        horarios: [
+          { dias: 'Martes y jueves', hora: '20:30 a 22:00 hs', lugar: 'Predio del club' },
+          { dias: 'Domingos', hora: '11:00 hs', lugar: 'Encuentros de seven' },
+        ],
+        icono: 'shield',
+      },
+    ],
+  },
+
+  indumentaria: {
+    eyebrow: 'Tienda oficial',
+    titulo: 'Vestí los colores',
+    tituloDestacado: 'del club',
+    bajada:
+      'Camisetas de juego, buzos, camperas y accesorios oficiales. Cada compra ayuda a sostener las actividades del club.',
+    destacados: ['Camiseta oficial', 'Buzos y camperas', 'Accesorios'],
+    ctaLabel: 'Visitar nuestra tienda',
+    urlTienda: TIENDA_URL,
+  },
+
+  sponsors: {
+    eyebrow: 'Nos acompañan',
+    titulo: 'Sponsors',
+    bajada: 'Empresas y comercios que hacen posible el crecimiento del club.',
+    main: [
+      { nombre: 'Patagonia Energía', logo: '/images/sponsors/main-1.svg' },
+      { nombre: 'Austral Logística', logo: '/images/sponsors/main-2.svg' },
+      { nombre: 'Fueguina Construcciones', logo: '/images/sponsors/main-3.svg' },
+    ],
+    publicitarios: [
+      { nombre: 'Café del Sur', logo: '/images/sponsors/pub-1.svg' },
+      { nombre: 'Ferretería Grande', logo: '/images/sponsors/pub-2.svg' },
+      { nombre: 'Óptica Norte', logo: '/images/sponsors/pub-3.svg' },
+      { nombre: 'Panadería La Isla', logo: '/images/sponsors/pub-4.svg' },
+      { nombre: 'Gym Viento', logo: '/images/sponsors/pub-5.svg' },
+      { nombre: 'Farmacia Central', logo: '/images/sponsors/pub-6.svg' },
+    ],
+    cta: {
+      titulo: '¿Querés ser sponsor del club?',
+      bajada:
+        'Sumá tu marca a un proyecto deportivo y social que llega a cientos de familias de Río Grande.',
+      beneficios: [
+        {
+          titulo: 'Marca en la camiseta',
+          descripcion: 'Visibilidad en la indumentaria oficial de las divisiones.',
+          icono: 'shirt',
+        },
+        {
+          titulo: 'Cartelería en el predio',
+          descripcion: 'Presencia en partidos, torneos y eventos del club.',
+          icono: 'megaphone',
+        },
+        {
+          titulo: 'Difusión en redes',
+          descripcion: 'Menciones y contenido en nuestras redes sociales.',
+          icono: 'instagram',
+        },
+        {
+          titulo: 'Impacto en la comunidad',
+          descripcion: 'Asociá tu marca a valores de deporte e inclusión.',
+          icono: 'heart-handshake',
+        },
+      ],
+      botonLabel: 'Quiero ser sponsor',
+      botonHref: wa(MENSAJE_SPONSOR),
+    },
+  },
+
+  contacto: {
+    eyebrow: 'Administración',
+    titulo: 'Administración & Contacto',
+    bajada: 'Escribinos por cualquiera de nuestros canales. Te respondemos a la brevedad.',
+    items: [
+      {
+        tipo: 'whatsapp',
+        titulo: 'WhatsApp',
+        valor: WHATSAPP_VISIBLE,
+        detalle: 'Lunes a viernes de 9 a 18 hs',
+        href: wa('¡Hola! Quería hacer una consulta al club.'),
+        icono: 'whatsapp',
+      },
+      {
+        tipo: 'email',
+        titulo: 'Mail oficial',
+        valor: EMAIL,
+        detalle: 'Administración y consultas generales',
+        href: `mailto:${EMAIL}`,
+        icono: 'mail',
+      },
+      {
+        tipo: 'ubicacion',
+        titulo: 'Ubicación',
+        valor: DIRECCION,
+        detalle: 'Tierra del Fuego, Argentina',
+        href: MAPS_URL,
+        icono: 'map-pin',
+      },
+      {
+        tipo: 'instagram',
+        titulo: 'Instagram',
+        valor: `@${INSTAGRAM_USUARIO}`,
+        detalle: 'Novedades, resultados y fotos',
+        href: INSTAGRAM_URL,
+        icono: 'instagram',
+      },
+    ],
+    acciones: [
+      {
+        titulo: 'Quiero ser socio',
+        descripcion:
+          'Asociate y formá parte de la familia de Universitario. Tu cuota sostiene las divisiones formativas.',
+        botonLabel: 'Asociarme por WhatsApp',
+        href: wa(MENSAJE_SOCIO),
+        icono: 'user-plus',
+      },
+      {
+        titulo: 'Quiero ser sponsor',
+        descripcion:
+          'Acompañá al club con tu empresa o comercio y llegá a toda la comunidad riograndense.',
+        botonLabel: 'Consultar por WhatsApp',
+        href: wa(MENSAJE_SPONSOR),
+        icono: 'handshake',
+      },
+    ],
+  },
+
+  floatingButton: {
+    label: 'Quiero ser socio',
+    href: wa(MENSAJE_SOCIO),
+  },
+
+  footer: {
+    descripcion:
+      'Club de rugby de Río Grande, Tierra del Fuego. Formando jugadores y personas desde 1996.',
+    creditos: 'Club Universitario de Rugby – Río Grande, Tierra del Fuego',
+  },
+}
