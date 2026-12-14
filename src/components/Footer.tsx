@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1.2fr_1fr_auto] lg:px-8">
         <div>
           <a href="#inicio" className="flex items-center gap-3">
-            <img src={club.escudo} alt={`Escudo del ${club.nombre}`} className="h-14 w-14" />
+            <img src={club.escudo} alt={`Escudo del ${club.nombre}`} className="h-14 w-14 object-contain" />
             <span className="font-display text-2xl font-bold uppercase tracking-wide text-club-white">
               {club.nombre}
             </span>

@@ -42,7 +42,7 @@ export default function Navbar() {
         aria-label="Navegación principal"
       >
         <a href="#inicio" className="flex items-center gap-3" onClick={close}>
-          <img src={club.escudo} alt={`Escudo del ${club.nombre}`} className="h-11 w-11" />
+          <img src={club.escudo} alt={`Escudo del ${club.nombre}`} className="h-11 w-11 object-contain" />
           <span className="flex flex-col leading-none">
             <span className="font-display text-lg font-bold uppercase tracking-wide text-club-white">
               Universitario

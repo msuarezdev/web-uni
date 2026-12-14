@@ -43,12 +43,19 @@ export interface CTA {
   external?: boolean
 }
 
+export interface HeroSlide {
+  src: string
+  alt: string
+  /** Encuadre (object-position) para que el foco no se corte en mobile. */
+  posicion?: string
+}
+
 export interface HeroData {
   badge: string
   titulo: string
   tituloDestacado: string
   bajada: string
-  imagen: string
+  slides: HeroSlide[]
   ctaSocio: CTA
   ctaTienda: CTA
 }

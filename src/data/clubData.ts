@@ -6,10 +6,16 @@
  *  El contenido actual es DE EJEMPLO: reemplazalo por la información real
  *  del club. No hace falta tocar ningún componente para actualizar el sitio.
  *
- *  Imágenes: van en /public/images y se referencian como "/images/archivo.ext".
+ *  Imágenes: el escudo y el carrusel del hero viven en src/assets y se importan
+ *  estáticamente. El resto va en /public/images ("/images/archivo.ext").
  * ============================================================================
  */
-import type { ClubData } from '../types/club'
+import type { ClubData, HeroSlide } from '../types/club'
+import escudoUni from '../assets/escudo-uni.png'
+import hero1 from '../assets/hero_1.webp'
+import hero2 from '../assets/hero_2.webp'
+import hero3 from '../assets/hero_3.webp'
+import hero4 from '../assets/hero_4.webp'
 import { buildWhatsappLink } from '../lib/whatsapp'
 
 // ----------------------------------------------------------------------------
@@ -30,6 +36,13 @@ const MENSAJE_SOCIO = '¡Hola! Quiero asociarme al Club Universitario de Rugby. 
 const MENSAJE_SPONSOR =
   '¡Hola! Me interesa ser sponsor del Club Universitario de Rugby. ¿Me pasan información sobre las propuestas?'
 
+const heroSlides: HeroSlide[] = [
+  { src: hero1, alt: 'Plantel del Club Universitario de Rugby en la cancha', posicion: 'center' },
+  { src: hero2, alt: 'Jugadores del Club Universitario durante un partido', posicion: 'center' },
+  { src: hero3, alt: 'Equipo del Club Universitario de Rugby', posicion: 'center' },
+  { src: hero4, alt: 'Club Universitario de Rugby en Río Grande', posicion: 'center' },
+]
+
 const wa = (mensaje?: string) => buildWhatsappLink(WHATSAPP_NUMERO, mensaje)
 
 // ----------------------------------------------------------------------------
@@ -43,7 +56,7 @@ export const clubData: ClubData = {
     ciudad: 'Río Grande',
     provincia: 'Tierra del Fuego',
     lema: 'Rugby, valores y comunidad en el fin del mundo',
-    escudo: '/images/escudo.svg',
+    escudo: escudoUni,
   },
 
   navLinks: [
@@ -66,8 +79,8 @@ export const clubData: ClubData = {
     titulo: 'Club',
     tituloDestacado: 'Universitario',
     bajada:
-      'Formamos jugadores y personas desde el sur del mundo. Pasión, respeto y compañerismo dentro y fuera de la cancha.',
-    imagen: '/images/hero.svg',
+      'Un espacio para compartir, crecer y hacer equipo dentro y fuera de la cancha: esta Familia UNIda.',
+    slides: heroSlides,
     ctaSocio: { label: 'Quiero ser socio', href: wa(MENSAJE_SOCIO), external: true },
     ctaTienda: { label: 'Tienda oficial', href: TIENDA_URL, external: true },
   },
