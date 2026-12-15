@@ -55,6 +55,7 @@ export interface HeroData {
   titulo: string
   tituloDestacado: string
   bajada: string
+  lema: string
   slides: HeroSlide[]
   ctaSocio: CTA
   ctaTienda: CTA
@@ -63,6 +64,7 @@ export interface HeroData {
 export interface FotoHistorica {
   src: string
   alt: string
+  rotulo: string
   epigrafe: string
 }
 

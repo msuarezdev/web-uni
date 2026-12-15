@@ -74,6 +74,16 @@ export default function Hero() {
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-club-white/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.7)] md:text-xl">{hero.bajada}</p>
 
+        <p className="mt-3 font-display text-3xl font-semibold tracking-wide text-club-white [text-shadow:0_1px_12px_rgb(0_0_0/0.7)] md:text-4xl">
+          {hero.lema.split(/(UNI)(?=da)/).map((parte, i) =>
+            parte === 'UNI' ? (
+              <span key={i} className="text-club-red">{parte}</span>
+            ) : (
+              parte
+            ),
+          )}
+        </p>
+
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <a
             href={hero.ctaSocio.href}

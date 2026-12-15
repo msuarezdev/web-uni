@@ -16,6 +16,8 @@ import hero1 from '../assets/hero_1.webp'
 import hero2 from '../assets/hero_2.webp'
 import hero3 from '../assets/hero_3.webp'
 import hero4 from '../assets/hero_4.webp'
+import historia2000 from '../assets/historia_2000.jpg'
+import historiaSonada from '../assets/historia_2.jpg'
 import { buildWhatsappLink } from '../lib/whatsapp'
 
 // ----------------------------------------------------------------------------
@@ -24,7 +26,7 @@ import { buildWhatsappLink } from '../lib/whatsapp'
 const WHATSAPP_NUMERO = '5492964000000' // TODO: número real (54 9 + característica + número)
 const WHATSAPP_VISIBLE = '+54 9 2964 00-0000'
 const EMAIL = 'info@universitariorg.com.ar'
-const INSTAGRAM_USUARIO = 'universitariorugbyrg'
+const INSTAGRAM_USUARIO = 'clubunirugby'
 const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`
 const TIENDA_URL = 'https://universitariorg.mitiendanube.com' // TODO: URL real de Tienda Nube
 const DIRECCION = 'Av. San Martín 1500, Río Grande'
@@ -79,7 +81,8 @@ export const clubData: ClubData = {
     titulo: 'Club',
     tituloDestacado: 'Universitario',
     bajada:
-      'Un espacio para compartir, crecer y hacer equipo dentro y fuera de la cancha: esta Familia UNIda.',
+      'Un espacio para compartir, crecer y hacer equipo dentro y fuera de la cancha.',
+    lema: 'Familia UNIda.',
     slides: heroSlides,
     ctaSocio: { label: 'Quiero ser socio', href: wa(MENSAJE_SOCIO), external: true },
     ctaTienda: { label: 'Tienda oficial', href: TIENDA_URL, external: true },
@@ -89,27 +92,29 @@ export const clubData: ClubData = {
     eyebrow: 'Reseña histórica',
     titulo: 'Nuestra historia',
     parrafos: [
-      'El Club Universitario de Rugby nació en 1996, cuando un grupo de estudiantes y profesionales llegados a Río Grande desde distintos puntos del país decidió juntarse a entrenar en un terreno prestado, con una sola pelota y muchas ganas de jugar.',
-      'Con el viento fueguino como rival permanente y el frío como compañero de cada entrenamiento, el club fue creciendo a fuerza de trabajo voluntario. Las primeras camisetas se compraron con rifas y los viajes a los torneos se hacían en autos compartidos por la Ruta 3.',
-      'Con los años llegaron las divisiones infantiles y juveniles, el plantel femenino y la participación en los torneos regionales de la Unión de Rugby de Tierra del Fuego, siempre con la misma idea: que el rugby sea una escuela de vida.',
-      'Hoy somos una gran familia de jugadores, entrenadores, padres y socios que sostienen los valores que nos dieron origen: respeto, solidaridad, disciplina y pasión por la ovalada.',
+      'El Club Universitario de Rugby nació el 10 de enero de 2000 en Río Grande, Tierra del Fuego, impulsado por un grupo de apasionados por la ovalada. Apenas unos meses después, el 22 de abril de ese mismo año, participó como institución fundadora de la Unión de Rugby de Tierra del Fuego (URTDF).',
+      "A diferencia de otros clubes de la isla, Uni forjó su identidad a pulmón. En el predio del Cono de Sombra levantó su casa espiritual, 'La Soñada': cancha, haches, vestuarios y quinchos construidos con el esfuerzo colectivo de jugadores, dirigentes y familias frente al viento y el frío fueguino.",
+      'En lo deportivo, el club escribió páginas memorables como el título provincial de Primera División en la temporada 2013/14, la histórica consagración local en la VII Copa Ciudad de Río Grande en 2023 y el protagonismo constante de sus divisiones juveniles y su plantel femenino en torneos regionales y nacionales.',
+      'Con más de 25 años de historia, seguimos creciendo como una gran familia que defiende el respeto, la solidaridad, la disciplina y el sentido de pertenencia.',
     ],
     hitos: [
-      { anio: '1996', texto: 'Fundación del club y primeros entrenamientos.' },
-      { anio: '2004', texto: 'Creación de la escuelita de rugby infantil.' },
-      { anio: '2015', texto: 'Inauguración del predio propio.' },
-      { anio: '2021', texto: 'Debut del plantel femenino de rugby.' },
+      { anio: '2000', texto: 'Fundación del club (10 de enero) y miembro fundador de la URTDF.' },
+      { anio: '2013/14', texto: 'Campeones provinciales de Primera División tras vencer 9-6 en la final a RGRHC.' },
+      { anio: '2021', texto: 'Acuerdo histórico con el Municipio por un terreno propio definitivo.' },
+      { anio: '2023 - 2025', texto: 'Campeones de la VII Copa Ciudad de Río Grande y celebración de los 25 años.' },
     ],
     fotos: [
       {
-        src: '/images/historia-1.svg',
-        alt: 'Primer plantel del Club Universitario de Rugby',
-        epigrafe: 'Primer plantel del club, temporada 1997.',
+        src: historia2000,
+        alt: 'Primeros pasos del Club Universitario de Rugby en Río Grande',
+        rotulo: 'Fundación · 2000',
+        epigrafe: 'Primeros pasos del Club Universitario de Rugby en Río Grande.',
       },
       {
-        src: '/images/historia-2.svg',
-        alt: 'Inauguración del predio del club en Río Grande',
-        epigrafe: 'Inauguración del predio propio en Río Grande, 2015.',
+        src: historiaSonada,
+        alt: 'La cancha de La Soñada y sus haches cubiertas de nieve',
+        rotulo: 'La Soñada · Invierno fueguino',
+        epigrafe: 'La cancha y sus haches cubiertas de nieve, reflejo del esfuerzo y el clima del fin del mundo.',
       },
     ],
   },

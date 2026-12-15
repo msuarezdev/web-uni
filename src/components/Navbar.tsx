@@ -48,7 +48,7 @@ export default function Navbar() {
               Universitario
             </span>
             <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-club-muted">
-              Rugby · {club.ciudad}
+              Rugby
             </span>
           </span>
         </a>
