@@ -197,7 +197,7 @@ export const clubData: ClubData = {
     titulo: 'Vestí los colores',
     tituloDestacado: 'del club',
     bajada:
-      'Camisetas de juego, buzos, camperas y accesorios oficiales. Cada compra ayuda a sostener las actividades del club.',
+      'Camisetas, buzos y accesorios oficiales. Cada compra suma para seguir haciendo crecer al club.',
     destacados: ['Camiseta oficial', 'Buzos y camperas', 'Accesorios'],
     ctaLabel: 'Visitar nuestra tienda',
     urlTienda: TIENDA_URL,
