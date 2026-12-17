@@ -18,6 +18,16 @@ import hero3 from '../assets/hero_3.webp'
 import hero4 from '../assets/hero_4.webp'
 import historia2000 from '../assets/historia_2000.jpg'
 import historiaSonada from '../assets/historia_2.jpg'
+import mainMultirrubro24 from '../assets/sponsors/main_multirrubro24.png'
+import mainOpticaLopez from '../assets/sponsors/main_optica-lopez.png'
+import mainRayuela from '../assets/sponsors/main_rayuela.png'
+import mainVzRacing from '../assets/sponsors/main_vzracing_recortado.png'
+import sponsorDrayal from '../assets/sponsors/sponsor_Drayal.png'
+import sponsorFitDelMundo from '../assets/sponsors/sponsor_fitdelmundo.png'
+import sponsorLaBaguette from '../assets/sponsors/sponsor_labaguette_recortado.png'
+import sponsorMartinezSosa from '../assets/sponsors/sponsor_martinez-sosa_recortado.png'
+import sponsorMecanicaArdizzone from '../assets/sponsors/sponsor_mecanicaardizzone.png'
+import sponsorDreamTraining from '../assets/sponsors/spponsor_dreamtraining.png'
 import { buildWhatsappLink } from '../lib/whatsapp'
 
 // ----------------------------------------------------------------------------
@@ -208,17 +218,18 @@ export const clubData: ClubData = {
     titulo: 'Sponsors',
     bajada: 'Empresas y comercios que hacen posible el crecimiento del club.',
     main: [
-      { nombre: 'Patagonia Energía', logo: '/images/sponsors/main-1.svg' },
-      { nombre: 'Austral Logística', logo: '/images/sponsors/main-2.svg' },
-      { nombre: 'Fueguina Construcciones', logo: '/images/sponsors/main-3.svg' },
+      { nombre: 'Multirrubro 24/7', logo: mainMultirrubro24 },
+      { nombre: 'Óptica López', logo: mainOpticaLopez },
+      { nombre: 'Rayuela', logo: mainRayuela },
+      { nombre: 'VZ Racing', logo: mainVzRacing },
     ],
     publicitarios: [
-      { nombre: 'Café del Sur', logo: '/images/sponsors/pub-1.svg' },
-      { nombre: 'Ferretería Grande', logo: '/images/sponsors/pub-2.svg' },
-      { nombre: 'Óptica Norte', logo: '/images/sponsors/pub-3.svg' },
-      { nombre: 'Panadería La Isla', logo: '/images/sponsors/pub-4.svg' },
-      { nombre: 'Gym Viento', logo: '/images/sponsors/pub-5.svg' },
-      { nombre: 'Farmacia Central', logo: '/images/sponsors/pub-6.svg' },
+      { nombre: 'DraYal', logo: sponsorDrayal },
+      { nombre: 'Fit del Mundo', logo: sponsorFitDelMundo },
+      { nombre: 'La Baguette', logo: sponsorLaBaguette },
+      { nombre: 'Martínez Sosa', logo: sponsorMartinezSosa },
+      { nombre: 'Mecánica Ardizzone', logo: sponsorMecanicaArdizzone },
+      { nombre: 'Dream Training', logo: sponsorDreamTraining },
     ],
     cta: {
       titulo: '¿Querés ser sponsor del club?',
@@ -316,7 +327,7 @@ export const clubData: ClubData = {
 
   footer: {
     descripcion:
-      'Club de rugby de Río Grande, Tierra del Fuego. Formando jugadores y personas desde 1996.',
+      'Formando jugadores y personas desde el 2000 en Río Grande, Tierra del Fuego.',
     creditos: 'Club Universitario de Rugby – Río Grande, Tierra del Fuego',
   },
 }

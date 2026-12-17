@@ -43,3 +43,76 @@
     scroll-behavior: auto;
   }
 }
+
+/* ----------------------------------------------------------------------------
+   Marquee de sponsors: el track tiene 4 grupos idénticos (1 real + 3 copias) y
+   se desplaza el 50 % de su ancho, así el reinicio es imperceptible.
+   -------------------------------------------------------------------------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem; /* mismo valor que el gap: separación pareja entre grupos */
+}
+
+@media (min-width: 768px) {
+  .marquee-group {
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* Sin movimiento: se muestran los logos una sola vez, centrados y en varias líneas. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: auto;
+    animation: none;
+    justify-content: center;
+  }
+
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}

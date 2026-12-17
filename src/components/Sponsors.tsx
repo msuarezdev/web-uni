@@ -4,26 +4,76 @@ import { clubData } from '../data/clubData'
 import { getIcon } from '../lib/icons'
 import SectionTitle from './SectionTitle'
 
-function SponsorLogo({ sponsor, size }: { sponsor: Sponsor; size: 'lg' | 'sm' }) {
+type SponsorSize = 'lg' | 'sm'
+
+function SponsorLogo({
+  sponsor,
+  size,
+  decorative = false,
+}: {
+  sponsor: Sponsor
+  size: SponsorSize
+  /** Copia visual del marquee: se oculta a lectores de pantalla y al foco. */
+  decorative?: boolean
+}) {
+  // Caja de tamaño fijo + imagen h-full/object-contain: todos los logos quedan parejos.
   const box =
-    size === 'lg' ? 'h-32 md:h-36 p-8' : 'h-24 p-5'
+    size === 'lg' ? 'h-40 w-56 p-6 md:h-48 md:w-72 md:p-8' : 'h-28 w-40 p-4 md:h-32 md:w-48'
   const content = (
     <img
       src={sponsor.logo}
-      alt={sponsor.nombre}
+      alt={decorative ? '' : sponsor.nombre}
       loading="lazy"
-      className="max-h-full w-full object-contain opacity-60 grayscale transition duration-300 group-hover:opacity-100"
+      className="h-full w-full object-contain"
     />
   )
 
-  const classes = `group flex items-center justify-center rounded-lg border border-club-border bg-club-card transition-colors hover:border-club-red ${box}`
+  const classes = `group flex shrink-0 items-center justify-center rounded-lg border border-club-border bg-club-card transition-colors hover:border-club-red ${box}`
 
   return sponsor.url ? (
-    <a href={sponsor.url} target="_blank" rel="noopener noreferrer" className={classes}>
+    <a
+      href={sponsor.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={decorative ? -1 : undefined}
+      className={classes}
+    >
       {content}
     </a>
   ) : (
     <div className={classes}>{content}</div>
+  )
+}
+
+const MARQUEE_COPIES = 4
+
+function SponsorMarquee({
+  sponsors,
+  size,
+  direction,
+  duration,
+}: {
+  sponsors: Sponsor[]
+  size: SponsorSize
+  direction: 'normal' | 'reverse'
+  duration: string
+}) {
+  return (
+    <div className="marquee mt-6">
+      <div
+        className="marquee-track"
+        data-direction={direction}
+        style={{ '--marquee-duration': duration } as React.CSSProperties}
+      >
+        {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
+          <div key={copy} className="marquee-group" aria-hidden={copy > 0 ? true : undefined}>
+            {sponsors.map((s) => (
+              <SponsorLogo key={s.nombre} sponsor={s} size={size} decorative={copy > 0} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -47,20 +97,12 @@ export default function Sponsors() {
         <div className="mt-14 space-y-12">
           <div>
             <TierHeading>Main sponsors</TierHeading>
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {sponsors.main.map((s) => (
-                <SponsorLogo key={s.nombre} sponsor={s} size="lg" />
-              ))}
-            </div>
+            <SponsorMarquee sponsors={sponsors.main} size="lg" direction="normal" duration="50s" />
           </div>
 
           <div>
             <TierHeading>Sponsors publicitarios</TierHeading>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {sponsors.publicitarios.map((s) => (
-                <SponsorLogo key={s.nombre} sponsor={s} size="sm" />
-              ))}
-            </div>
+            <SponsorMarquee sponsors={sponsors.publicitarios} size="sm" direction="reverse" duration="45s" />
           </div>
         </div>
 
