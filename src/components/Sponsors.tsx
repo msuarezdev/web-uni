@@ -35,8 +35,9 @@ function SponsorLogo({
       href={sponsor.url}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={`Visitar Instagram de ${sponsor.nombre}`}
       tabIndex={decorative ? -1 : undefined}
-      className={classes}
+      className={`${classes} cursor-pointer`}
     >
       {content}
     </a>
